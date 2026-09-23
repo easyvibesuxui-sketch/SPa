@@ -25,6 +25,10 @@ BAND    = 0.345         # of the source frame, from the top — the checked line
 PAN     = (0.335, 0.235)  # window centre, start → end, as a fraction of width
 QUALITY = 70
 
+# the clip ends in an RGB-split glitch transition; from source still 116 on
+# the frame tears red and green down the wall. Past this still, hold it.
+LAST_CLEAN = 115
+
 # the band is bright — steam holds a lot of light — and the page's type carries
 # only a text-shadow for ground, so it is brought down hard and warmed back up
 EXPOSURE = 0.62
@@ -72,7 +76,8 @@ def main():
     total = 0
     for i in range(COUNT):
         p = OUT / ('s-%03d.webp' % i)
-        grade(build(srcs[i], i / (COUNT - 1))).save(p, quality=QUALITY, method=6)
+        k = min(i, LAST_CLEAN)
+        grade(build(srcs[k], k / (COUNT - 1))).save(p, quality=QUALITY, method=6)
         total += p.stat().st_size
 
     print('frames: %d | %dx%d | %.0f KB (%.1f KB each)'

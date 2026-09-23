@@ -245,7 +245,7 @@ ul{list-style:none}
 .menu__media{position:relative;aspect-ratio:3/4;max-height:50vh;background:linear-gradient(140deg,var(--walnut),var(--clay));overflow:hidden}
 .menu__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s var(--ease),transform 1.2s var(--ease);filter:saturate(.75) brightness(.8)}
 .menu__media img.is-on{opacity:1;transform:scale(1)}
-.menu__info{font-size:12px;line-height:2;color:rgba(242,236,228,.75);display:grid;gap:14px}
+.menu__info{font-size:13px;line-height:2;color:rgba(242,236,228,.75);display:grid;gap:14px}
 .menu__info a:hover{color:var(--amber)}
 .menu__hours{color:var(--sand)}
 
@@ -311,7 +311,7 @@ ul{list-style:none}
 .hero__title .line--ii{text-indent:-.1em}
 .hero__block{position:absolute;right:var(--pad);bottom:clamp(120px,20vh,220px);max-width:min(380px,42vw);text-align:right}
 .hero__block-t{font-family:var(--f-display);font-size:clamp(.95rem,1.45vw,1.35rem);letter-spacing:.17em;line-height:1.35;color:var(--cream);white-space:nowrap}
-.hero__block-s{font-size:11.5px;line-height:1.9;color:rgba(242,236,228,.78);margin-top:14px}
+.hero__block-s{font-size:13.5px;line-height:1.8;color:rgba(242,236,228,.84);margin-top:14px}
 .hero__bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,5vh,52px);display:flex;justify-content:space-between;align-items:flex-end}
 .scrollcue{display:block;padding:6px 14px 6px 0}
 .scrollcue i{display:block;width:1px;height:72px;background:linear-gradient(180deg,var(--sand-d),transparent);position:relative;overflow:hidden}
@@ -398,8 +398,8 @@ section{position:relative}
 .rcard:hover .media img{filter:saturate(1) brightness(1.02)}
 .rcard__body{display:grid;gap:14px}
 .rcard h3{font-family:var(--f-display);font-weight:300;font-size:clamp(1.4rem,2vw,1.95rem);line-height:1.1}
-.rcard p{font-size:13px;line-height:1.8;color:rgba(242,236,228,.75)}
-.rcard__meta{font-size:11.5px;letter-spacing:.02em;color:rgba(242,236,228,.86);padding-top:14px;border-top:1px solid var(--line)}
+.rcard p{font-size:14.5px;line-height:1.75;color:rgba(242,236,228,.82)}
+.rcard__meta{font-size:12.5px;letter-spacing:.02em;color:rgba(242,236,228,.86);padding-top:14px;border-top:1px solid var(--line)}
 
 /* 04 water */
 .water{padding:clamp(120px,20vh,260px) var(--pad);overflow:hidden;min-height:120vh;display:flex;flex-direction:column;justify-content:center}
@@ -428,7 +428,7 @@ section{position:relative}
   background:linear-gradient(180deg,transparent,rgba(199,180,156,.15) 24%,
     rgba(199,180,156,.15) 76%,transparent)}
 .temps b{font-family:var(--f-price);font-weight:300;font-size:clamp(2rem,3.6vw,3.4rem);color:var(--amber);line-height:1}
-.temps span{font-size:12.5px;letter-spacing:.01em;color:rgba(242,236,228,.86);line-height:1.7}
+.temps span{font-size:13.5px;letter-spacing:.01em;color:rgba(242,236,228,.86);line-height:1.7}
 
 /* 05 touch */
 .touch__head{max-width:1500px;margin:0 auto clamp(66px,8vw,120px);display:grid;gap:32px}
@@ -443,7 +443,7 @@ section{position:relative}
 .trow:hover{padding-left:26px}
 .trow h3{font-family:var(--f-display);font-weight:300;font-size:clamp(1.5rem,3.2vw,2.9rem);line-height:1.05;transition:color .5s}
 .trow:hover h3{color:var(--sand)}
-.trow__d{font-size:12.5px;letter-spacing:.01em;color:rgba(242,236,228,.84);text-align:right}
+.trow__d{font-size:13.5px;letter-spacing:.01em;color:rgba(242,236,228,.84);text-align:right}
 .trow__p{font-family:var(--f-price);font-size:clamp(1.1rem,1.6vw,1.5rem);color:var(--amber);text-align:right}
 .tpreview{
   position:fixed;top:0;left:0;width:clamp(200px,20vw,300px);aspect-ratio:4/5;z-index:80;pointer-events:none;
@@ -459,6 +459,11 @@ section{position:relative}
 .dark__wash{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(70% 60% at 24% 46%,rgba(224,164,105,.15),transparent 62%),
   linear-gradient(90deg,rgba(9,7,6,.7) 0%,rgba(9,7,6,.45) 46%,rgba(9,7,6,.2) 100%)}
+/* feathered like the section grounds, so After Dark opens out of the film
+   instead of starting on a ruled line */
+.dark__media,.dark__wash{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .dark__inner{margin:0 auto;display:grid;gap:46px;justify-items:start;max-width:min(1500px,100%)}
 .dark .lede{max-width:38ch}
 .dark__pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,30px);width:min(520px,100%);margin-top:10px}
@@ -468,8 +473,8 @@ section{position:relative}
 .dark__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.2vw,60px);width:100%;margin-top:30px}
 .dcard{border-top:1px solid rgba(224,164,105,.28);padding-top:30px;display:grid;gap:16px}
 .dcard h3{font-family:var(--f-display);font-weight:300;font-size:clamp(1.25rem,1.9vw,1.7rem);color:var(--amber-l)}
-.dcard p{font-size:13px;line-height:1.85;color:rgba(242,236,228,.78)}
-.dcard span{font-size:12px;letter-spacing:.01em;color:rgba(242,236,228,.86)}
+.dcard p{font-size:14.5px;line-height:1.8;color:rgba(242,236,228,.84)}
+.dcard span{font-size:13px;letter-spacing:.01em;color:rgba(242,236,228,.86)}
 
 /* 07 table */
 .table__inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--gut);align-items:center}
@@ -478,7 +483,7 @@ section{position:relative}
 .table__facts{display:grid;gap:26px;width:100%;margin-top:14px}
 .table__facts li{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:20px}
 .table__facts b{font-family:var(--f-display);font-weight:400;font-size:1.15rem;color:var(--sand)}
-.table__facts span{font-size:12.5px;letter-spacing:.01em;color:rgba(242,236,228,.84)}
+.table__facts span{font-size:13.5px;letter-spacing:.01em;color:rgba(242,236,228,.84)}
 
 /* 08 tickets */
 .tickets{background:none}
@@ -490,7 +495,7 @@ section{position:relative}
 .tick h3{font-family:var(--f-display);font-weight:300;font-size:clamp(1.3rem,2vw,1.8rem)}
 .tick__p{font-family:var(--f-price);font-size:clamp(2rem,3.4vw,3rem);line-height:1;color:var(--cream)}
 .tick__p em{font-style:italic;font-family:var(--f-display);font-size:1rem;letter-spacing:0;color:rgba(242,236,228,.84);display:block;margin-top:10px}
-.tick__d{font-size:13px;line-height:1.8;color:rgba(242,236,228,.74)}
+.tick__d{font-size:14.5px;line-height:1.75;color:rgba(242,236,228,.82)}
 .tick--hl{background:rgba(224,164,105,.07);border-color:rgba(224,164,105,.32)}
 .tick--hl .tick__p{color:var(--amber)}
 .tickets__foot{max-width:1500px;margin:clamp(74px,9vw,140px) auto 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--gut)}
@@ -504,6 +509,11 @@ section{position:relative}
 
 /* ── the road up: a scroll-drawn map ──────────────────────── */
 .route{position:relative;height:340vh}
+/* the map sits on solid ink; these lead the film down into it and back out,
+   so the section has no edge to arrive at */
+.route::before,.route::after{content:"";position:absolute;left:0;right:0;height:26vh;pointer-events:none}
+.route::before{bottom:100%;background:linear-gradient(180deg,rgba(11,9,8,0),rgba(11,9,8,.55) 55%,var(--ink))}
+.route::after{top:100%;background:linear-gradient(0deg,rgba(11,9,8,0),rgba(11,9,8,.55) 55%,var(--ink))}
 .route__sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:flex-end}
 .route__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
   filter:sepia(.24) saturate(.9) brightness(.92) contrast(1.06) blur(var(--soft,0px));
@@ -551,7 +561,7 @@ section{position:relative}
 .footer__nav{display:flex;flex-wrap:wrap;gap:10px 26px;align-content:start;padding-top:6px}
 .footer__nav a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,228,.76);transition:color .4s}
 .footer__nav a:hover{color:var(--amber)}
-.footer__meta{font-size:12px;line-height:2;color:rgba(242,236,228,.76);text-align:right;display:grid;gap:14px}
+.footer__meta{font-size:13px;line-height:2;color:rgba(242,236,228,.76);text-align:right;display:grid;gap:14px}
 .footer__meta a:hover{color:var(--amber)}
 .footer__word{
   font-family:var(--f-display);font-weight:300;font-size:clamp(5rem,23vw,20rem);line-height:.8;
