@@ -54,7 +54,7 @@ tools/film.py            the background-film recipe
 ```
 
 External at runtime: **Google Fonts** (Cormorant Garamond, Inter, Noto Serif Georgian)
-and **four Unsplash frames**. Everything else is local.
+Every image is local.
 
 Run it:
 
@@ -370,8 +370,8 @@ every photograph on the page. The tile is deleted; nothing references it.
 
 ## 9. Images
 
-Eleven supplied photographs in `assets/img/photos/` (progressive JPEG q82, EXIF
-stripped, 703 KB for the set):
+Fourteen frames in `assets/img/photos/` (progressive JPEG q82, EXIF stripped):
+eleven supplied photographs and three generated to match them.
 
 | File | Where it appears |
 |---|---|
@@ -386,10 +386,11 @@ stripped, 703 KB for the set):
 | `pool-night.jpg` | Water, first frame · preview |
 | `shower-dark.jpg` | Water, second frame · After Dark diptych, right |
 | `back-night.jpg` | After Dark diptych, left · preview |
+| `sunset-deck.jpg` | Sunset Deck *(generated, Kling)* |
+| `lantern-pool.jpg` | Water, third frame *(generated, Kling)* |
+| `table-night.jpg` | Bathrobe dining *(generated, Kling)* |
 
-Three scenic frames — Sunset Deck, the third water frame, the table — still point at
-**Unsplash** with a `data-fallback` second URL. The menu overlay's set lives in
-`MENU_IMGS` in `main.js`.
+Nothing hot-links. The menu overlay's set lives in `MENU_IMGS` in `main.js`.
 
 The hero has **no image of its own**: the room behind the glass is what you open on,
 and the first frames of the film play as you leave it. A video slot can mount into
@@ -427,8 +428,7 @@ serving needs no workflow at all.
 
 A second, self-contained build exists for previewing without any network:
 `python3 tools/build_artifact.py` writes `nami.html` at the repository root — CSS, JS,
-all 11 photos, 64 route frames, 120 background stills and the droplet tile inlined as
-data URIs, the three Unsplash frames replaced with drawn SVG light studies, and the
+all 14 photos, 64 route frames and 120 background stills inlined as data URIs, and the
 document shell stripped because the artifact host supplies its own. Google Fonts stays
 a `<link>`: that origin is allowed there, so the type survives. Output is one ~6.3 MB
 file.

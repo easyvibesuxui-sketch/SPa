@@ -66,8 +66,8 @@ Everything is hand-written vanilla JS in `assets/js/main.js` (~430 lines, no dep
 
 ## Images
 
-Fourteen frames use the supplied photography, kept in `assets/img/photos/` (re-encoded as
-progressive JPEG, quality 82, EXIF stripped — 703 KB for the set):
+Every frame is local, in `assets/img/photos/` — progressive JPEG, quality 82, EXIF stripped.
+Eleven are the supplied photography; three scenic frames were generated to match it:
 
 | File | Where it appears |
 |------|------------------|
@@ -82,11 +82,12 @@ progressive JPEG, quality 82, EXIF stripped — 703 KB for the set):
 | `pool-night.jpg` | Water, first frame · preview 04 |
 | `shower-dark.jpg` | Water, second frame · After Dark diptych, right |
 | `back-night.jpg` | After Dark diptych, left · preview 02 |
+| `sunset-deck.jpg` | Sunset Deck *(generated, Kling)* |
+| `lantern-pool.jpg` | Water, third frame *(generated, Kling)* |
+| `table-night.jpg` | Bathrobe dining *(generated, Kling)* |
 
-Four scenic frames — Sunset Deck, the third water frame, the table and Find Us — still point at
-**Unsplash** and carry a `data-fallback` second URL; if both fail the frame degrades to a warm
-gradient rather than a broken image. The menu overlay's set lives in `MENU_IMGS` in
-`assets/js/main.js`.
+Nothing hot-links anymore. A frame that fails to load still degrades to a warm gradient rather
+than a broken image. The menu overlay's set lives in `MENU_IMGS` in `assets/js/main.js`.
 
 ## The room behind the glass
 

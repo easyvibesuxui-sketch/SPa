@@ -21,8 +21,8 @@ Never leave a change only in the working tree.
 
 | Link | What it is |
 |------|-----------|
-| `https://easyvibesuxui-sketch.github.io/SPa/` | The site. Served straight from this branch's root, so a push publishes it. Loads the three remaining Unsplash frames and Google Fonts from the network. |
-| `https://claude.ai/code/artifact/ec037096-8325-4c3d-b0c5-0d92fd93ba40` | The preview, republished on every change. Self-contained — photography and the 64 route frames are inlined — so it needs no network, and three scenic frames stand in as drawn light studies. |
+| `https://easyvibesuxui-sketch.github.io/SPa/` | The site. Served straight from this branch's root, so a push publishes it. Every image is local; only Google Fonts comes from the network. |
+| `https://claude.ai/code/artifact/ec037096-8325-4c3d-b0c5-0d92fd93ba40` | The preview, republished on every change. Self-contained — photography and the 64 route frames are inlined — so it needs no network. |
 
 ### Do not add a deploy workflow
 
