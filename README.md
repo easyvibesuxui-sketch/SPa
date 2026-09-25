@@ -75,7 +75,7 @@ Eleven are the supplied photography; three scenic frames were generated to match
 | `bath-window.jpg` | intro · treatment preview 05 |
 | `sauna-cabin.jpg` | The House, left frame |
 | `infrared-slats.jpg` | The House, right frame |
-| `sauna-bench-dark.jpg` | Sea Aufguss · After Dark background · preview 03 |
+| `sauna-bench-dark.jpg` | Sea Aufguss · preview 03 |
 | `rain-face.jpg` | Honey & Salt · preview 01 |
 | `towel-figure.jpg` | Walnut Oil |
 | `wet-glass.jpg` | The Ice Well |
@@ -129,57 +129,19 @@ Nothing plays. There is no `<video>` element anywhere in the page: the scroll
 position picks the frame and nothing else does. Scroll stops, the image stops;
 scroll back and it unwinds.
 
-### The section grounds
+### One background
 
-The film runs behind everything, but a single continuous shot leaves the
-sections without identity of their own. Each one therefore carries a
-photograph of its own underneath its content — `.secbg`, the pattern
-`.dark` already used: an absolutely positioned layer at `z-index:-2` inside a
-section that is `position:relative; isolation:isolate`.
+The film is the page's **only** background. Sections used to carry a dimmed
+photograph each (`.secbg`, and a photo in After Dark's `.dark__media`); stacked
+over the moving film they read as visual noise — two pictures fighting for the
+same ground — so they were taken out. The client's words: the section grounds
+"cover the main background far too much".
 
-| Section | Ground |
-|---|---|
-| Intro | `sauna-lamp.jpg` |
-| The House | `towel-figure.jpg` |
-| Rituals (inside `.hs__sticky`) | `infrared-slats.jpg` |
-| Water | `back-night.jpg` — the one cool ground, against the warm ones either side |
-| Touch | `rain-face.jpg` |
-| After Dark | `sauna-bench-dark.jpg`, its own `.dark__media` from before |
-| Table | `bath-window.jpg` |
-| Hours & Tickets | `pool-night.jpg` |
-
-**The Road Up has none**, deliberately: the map is drawn on a canvas and needs
-black under it.
-
-Water takes `.secbg--soft` as well: its ground is blurred 16 px, because a
-photograph full of small bright detail behind small type reads as noise rather
-than as a room. The image is set to 112% width at `left:-6%` so the blur has no
-edge to fringe against — the parallax module owns `transform`, so width is the
-only lever available there.
-
-Three things make them sit rather than shout.
-
-**The layer is translucent** — `opacity:.5`, and `.58` below 760 px. That is
-the setting that matters: at full opacity a ground is a lid, and the film only
-survives at the feathered ends. Brightness is raised to `.66` to pay for it, so
-the ground is still a ground.
-
-**The scrim is a breath, not a wash** — `rgba(11,9,8,.48)` at the top and
-bottom of a section, falling to `.16` through the middle, with a soft radial
-over it. It exists to give the type a ground, and stops there.
-
-**The layer is feathered** top and bottom with `mask-image`, transparent for
-the first and last 15%, so the page never cuts from one photograph to the next.
-Each ground also takes `data-parallax="0.08"`, so it drifts against the content.
-
-Because the grounds are translucent, the type carries more of its own weight:
-the shared `text-shadow` is a tight halo close to the letterform *and* the wide
-one, so small text stays readable where the film's lit wall passes behind it.
-Check the small text — card meta, hours, list labels — not the headlines, when
-tuning any of this.
-
-Keep a section's ground different from the photographs shown inside it, and
-keep the type's contrast: the text carries only a `text-shadow` for ground.
+Don't bring them back. Sections now sit directly on the film; their own
+photographs live in the content frames, where they are framed and meant to be
+looked at. Type legibility comes from the shared `text-shadow` stack, not from
+a ground. `.dark__media` stays as an empty slot a video can mount into, and
+`.dark__wash` stays as After Dark's tonal wash, feathered top and bottom.
 
 ### Rules
 

@@ -284,34 +284,19 @@ To re-chop: `fps=8,scale=1100:-2`, WebP q62 into `assets/img/route/`, set `R.cou
 
 ---
 
-### 7c. The section grounds
+### 7c. One background
 
-The film alone left the page reading empty — one continuous shot behind
-everything gives no section an identity. Each section now carries its own
-photograph under its content: `.secbg`, an absolute layer at `z-index:-2`
-inside a `position:relative; isolation:isolate` section — the pattern `.dark`
-already used, generalised.
+The film is the page's **only** background. Sections used to carry a dimmed
+photograph each (`.secbg`, and a photo in After Dark's `.dark__media`); stacked
+over the moving film they read as visual noise — two pictures fighting for the
+same ground — so they were taken out. The client's words: the section grounds
+"cover the main background far too much".
 
-Intro `sauna-lamp` · House `towel-figure` · Rituals `infrared-slats` (inside
-`.hs__sticky`, which is the pinned frame) · Water `back-night`, the one cool
-ground among warm ones · Touch `rain-face` · After Dark its existing
-`.dark__media` · Table `bath-window` · Tickets `pool-night`. **The Road Up gets
-none** — the map canvas needs black under it.
-
-The layer is **translucent** — `opacity:.5`, `.58` on phones — which is the
-setting that matters: at full opacity a ground is a lid and the film survives
-only at the feathered ends. The image runs at `saturate(.62) brightness(.66)
-contrast(1.02)` to pay for that, under a scrim that is a breath rather than a
-wash (`rgba(11,9,8,.48)` at the ends, `.16` through the middle). The layer is
-feathered top and bottom with `mask-image` — transparent for the first and last
-15% — so the page never cuts photograph to photograph, and `data-parallax="0.08"`
-drifts it against the content. After Dark's own `.dark__media` runs the same
-way at `opacity:.6`.
-
-The type pays for the translucency: the shared `text-shadow` carries a tight
-halo close to the letterform as well as the wide one. When tuning any of these
-numbers, judge them on the small text — card meta, hours, list labels — where
-the film's lit wall passes behind 12 px type, not on the headlines.
+Don't bring them back. Sections now sit directly on the film; their own
+photographs live in the content frames, where they are framed and meant to be
+looked at. Type legibility comes from the shared `text-shadow` stack, not from
+a ground. `.dark__media` stays as an empty slot a video can mount into, and
+`.dark__wash` stays as After Dark's tonal wash, feathered top and bottom.
 
 ## 8. The surface — no file at all
 
@@ -379,7 +364,7 @@ eleven supplied photographs and three generated to match them.
 | `bath-window.jpg` | intro · treatment preview |
 | `sauna-cabin.jpg` | The House, left frame |
 | `infrared-slats.jpg` | The House, right frame |
-| `sauna-bench-dark.jpg` | Sea Aufguss · After Dark background · preview |
+| `sauna-bench-dark.jpg` | Sea Aufguss · preview |
 | `rain-face.jpg` | Honey & Salt · preview |
 | `towel-figure.jpg` | Walnut Oil |
 | `wet-glass.jpg` | The Ice Well |
