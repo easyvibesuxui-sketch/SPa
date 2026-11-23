@@ -120,9 +120,14 @@
     pItems = [];
     document.querySelectorAll('[data-parallax]').forEach(function (el) {
       var img = el.querySelector(':scope > video, :scope > img, :scope > .ph');
+      /* an image moving inside its frame may travel only as far as its own
+         overhang, or the frame's empty ground shows at the edge. Phones get
+         half the travel: a narrow frame has little overhang to spend. */
+      var slack = img ? Math.max(0, (img.offsetHeight - el.offsetHeight) / 2) : Infinity;
       pItems.push({
         node: img || el,
-        speed: parseFloat(el.getAttribute('data-parallax')) || 0,
+        speed: (parseFloat(el.getAttribute('data-parallax')) || 0) * (vw < 860 ? 0.5 : 1),
+        slack: slack,
         center: docTop(el) + el.offsetHeight / 2,
         h: el.offsetHeight
       });
@@ -719,7 +724,7 @@
       var p = pItems[i];
       var d = (y + vh / 2) - p.center;
       if (Math.abs(d) > vh * 1.6 + p.h) continue;
-      p.node.style.transform = 'translate3d(0,' + (d * p.speed).toFixed(2) + 'px,0)';
+      p.node.style.transform = 'translate3d(0,' + clamp(d * p.speed, -p.slack, p.slack).toFixed(2) + 'px,0)';
     }
 
     /* horizontal sections */

@@ -574,7 +574,8 @@ section{position:relative}
   .hero{justify-content:center}
   .hero__title{mix-blend-mode:normal}
   .water__stage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .water__m{position:static;width:auto}
+  /* relative, not static: a static frame stops clipping its own image */
+  .water__m{position:relative;width:auto;left:auto;right:auto;top:auto;bottom:auto}
   .water__m--3{grid-column:1/-1;aspect-ratio:16/9}
   .trow{grid-template-columns:1fr auto;row-gap:6px}
   .trow__d{grid-column:1/2;text-align:left}
@@ -595,6 +596,7 @@ section{position:relative}
     background:linear-gradient(90deg,transparent,rgba(199,180,156,.15),transparent)}
   .footer__bottom{flex-direction:column;gap:10px}
   .hero__top{top:80px}
+  .eyebrow,.btn,.link{font-size:11px}
   }
 
 /* ── reduced motion / no-js ───────────────────────────────── */
